@@ -14,6 +14,7 @@ import android.widget.ProgressBar;
 import android.widget.RatingBar;
 import android.widget.TextView;
 import android.widget.Toast;
+import android.widget.SeekBar;
 
 import androidx.appcompat.app.AppCompatActivity;
 import com.bumptech.glide.Glide;
@@ -181,14 +182,36 @@ public class MainActivity extends AppCompatActivity {
         TextView tvAuthor = card.findViewById(R.id.tvBookAuthor);
         RatingBar rbRating = card.findViewById(R.id.rbBookRating);
         ImageView ivCover = card.findViewById(R.id.ivBookCover);
+        SeekBar sbProgress = card.findViewById(R.id.sbProgress);
+        TextView tvProgress = card.findViewById(R.id.tvProgress);
 
         tvTitle.setText(book.getTitle());
         tvAuthor.setText(book.getAuthor().isEmpty() ? "Autor desconocido" : book.getAuthor());
         rbRating.setRating(book.getRating());
+        sbProgress.setProgress(book.getProgress());
+        tvProgress.setText(book.getProgress() + "%");
 
         rbRating.setOnRatingBarChangeListener((ratingBar, rating, fromUser) -> {
             if (fromUser) {
                 book.setRating(rating);
+            }
+        });
+
+        sbProgress.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
+            @Override
+            public void onProgressChanged(SeekBar bar, int value, boolean fromUser) {
+                if (fromUser) {
+                    book.setProgress(value);
+                    tvProgress.setText(value + "%");
+                }
+            }
+
+            @Override
+            public void onStartTrackingTouch(SeekBar bar) {
+            }
+
+            @Override
+            public void onStopTrackingTouch(SeekBar bar) {
             }
         });
 

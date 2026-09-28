@@ -5,6 +5,7 @@ public class Book {
     private String author;
     private float rating;
     private String coverUrl;
+    private int progress;
 
 
     public Book(String title, String author) {
@@ -12,6 +13,7 @@ public class Book {
         this.author = author;
         this.rating = 0f;
         this.coverUrl = null;
+        this.progress = 0;
     }
 
     public String getTitle() {
@@ -37,4 +39,13 @@ public class Book {
     public String getCoverUrl() {
         return coverUrl;
     }
+
+    public int getProgress() {
+        return progress;
+    }
+
+    public void setProgress(int progress) {
+        this.progress = progress;
+    }
 }
+
