@@ -1,4 +1,9 @@
 <resources>
     <string name="app_name">Book Nook</string>
     <string name="book_nook">Book Nook</string>
+    <string name="currently_reading">Currently Reading</string>
+    <string name="add_book">Add book</string>
+    <string name="title_or_author">Title or author</string>
+    <string name="search">Search</string>
+    <string name="book_cover">Book Cover</string>
 </resources>

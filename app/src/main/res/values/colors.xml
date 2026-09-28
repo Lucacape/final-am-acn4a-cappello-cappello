@@ -3,5 +3,6 @@
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
     <color name="cream_text">#FFF8E7</color>
+    <color name="red_accent">#a01111</color>
 
 </resources>

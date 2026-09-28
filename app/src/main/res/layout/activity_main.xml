@@ -42,7 +42,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="@string/book_nook"
-        android:textSize="24sp"
+        android:textSize="@dimen/title_size"
         app:layout_constraintTop_toTopOf="@id/materialToolbar"
         app:layout_constraintBottom_toBottomOf="@id/materialToolbar"
         app:layout_constraintStart_toStartOf="@id/materialToolbar"
@@ -99,8 +99,8 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center_horizontal"
-                android:text="📚 Mi Biblioteca"
-                android:textSize="26sp"
+                android:text="My Bookshelf"
+                android:textSize="@dimen/title_size"
                 android:textStyle="bold"
                 android:textColor="@color/cream_text"
                 android:layout_marginBottom="16dp" />
@@ -111,12 +111,13 @@
                 android:layout_height="wrap_content"
                 android:layout_gravity="center_horizontal"
                 android:layout_marginBottom="24dp"
-                android:text="Agregar libro" />
+                app:backgroundTint="@color/red_accent"
+                android:text="@string/add_book" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Leyendo actualmente"
+                android:text="@string/currently_reading"
                 android:textSize="16sp"
                 android:textStyle="bold"
                 android:textColor="@color/cream_text"

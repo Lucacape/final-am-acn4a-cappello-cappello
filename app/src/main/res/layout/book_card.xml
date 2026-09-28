@@ -12,7 +12,7 @@
         android:layout_height="130dp"
         android:scaleType="centerCrop"
         android:background="@drawable/book_background"
-        android:contentDescription="Portada del libro" />
+        android:contentDescription="@string/book_cover" />
 
     <LinearLayout
         android:layout_width="140dp"
@@ -25,7 +25,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:textStyle="bold"
-            android:textSize="14sp"
+            android:textSize="15sp"
             android:textColor="@color/cream_text"
             android:maxLines="3"
             android:ellipsize="end" />
@@ -34,7 +34,7 @@
             android:id="@+id/tvBookAuthor"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:textSize="11sp"
+            android:textSize="14sp"
             android:textColor="#DDDDDD"
             android:maxLines="1"
             android:ellipsize="end" />
@@ -60,15 +60,15 @@
             android:layout_marginTop="6dp"
             android:max="100"
             android:progress="0"
-            android:progressTint="#4CAF50"
-            android:thumbTint="#4CAF50" />
+            android:progressTint="@color/red_accent"
+            android:thumbTint="@color/red_accent" />
 
         <TextView
             android:id="@+id/tvProgress"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="0%"
-            android:textSize="11sp"
+            android:textSize="14sp"
             android:textColor="@color/cream_text" />
 
     </LinearLayout>
