@@ -2,6 +2,7 @@ package com.example.booknook;
 
 import android.app.AlertDialog;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.widget.Button;
@@ -67,14 +68,14 @@ public class MainActivity extends AppCompatActivity {
                 .setNegativeButton("Cerrar", null)
                 .create();
 
-        btnSearch.setOnClickListener(v -> {
+        btnSearch.setOnClickListener(view -> {
             String query = etQuery.getText().toString().trim();
             if (query.isEmpty()) {
                 Toast.makeText(this, "Escribí algo para buscar", Toast.LENGTH_SHORT).show();
                 return;
             }
             progress.setVisibility(View.VISIBLE);
-            searchBooks(query, searchResults, adapter, progress);
+            searchBooks(query, searchResults, adapter, progress, lvResults);
         });
 
         lvResults.setOnItemClickListener((parent, view, position, id) -> {
@@ -87,17 +88,30 @@ public class MainActivity extends AppCompatActivity {
         dialog.show();
     }
 
-    private void searchBooks(String query, List<Book> searchResults, SearchAdapter adapter, ProgressBar progress) {
+    private void searchBooks(String query, List<Book> searchResults, SearchAdapter adapter, ProgressBar progress, ListView lvResults) {
         executor.execute(() -> {
             try {
                 String encodedQuery = URLEncoder.encode(query, "UTF-8");
-                String urlStr = "https://www.googleapis.com/books/v1/volumes?q=" + encodedQuery + "&maxResults=15";
+                String urlStr = "https://openlibrary.org/search.json?q=" + encodedQuery
+                        + "&limit=15&fields=title,author_name,cover_i";
 
                 URL url = new URL(urlStr);
                 HttpURLConnection conn = (HttpURLConnection) url.openConnection();
                 conn.setRequestMethod("GET");
+                conn.setRequestProperty("User-Agent", "MiBiblioteca/1.0");
                 conn.setConnectTimeout(8000);
                 conn.setReadTimeout(8000);
+
+                int code = conn.getResponseCode();
+                Log.d("BOOKS", "HTTP code: " + code);
+
+                if (code != 200) {
+                    runOnUiThread(() -> {
+                        progress.setVisibility(View.GONE);
+                        Toast.makeText(this, "La API respondió con error " + code, Toast.LENGTH_LONG).show();
+                    });
+                    return;
+                }
 
                 BufferedReader reader = new BufferedReader(new InputStreamReader(conn.getInputStream()));
                 StringBuilder sb = new StringBuilder();
@@ -109,27 +123,26 @@ public class MainActivity extends AppCompatActivity {
                 conn.disconnect();
 
                 JSONObject json = new JSONObject(sb.toString());
-                JSONArray items = json.optJSONArray("items");
+                JSONArray docs = json.optJSONArray("docs");
 
                 List<Book> newResults = new ArrayList<>();
 
-                if (items != null) {
-                    for (int i = 0; i < items.length(); i++) {
-                        JSONObject volumeInfo = items.getJSONObject(i).getJSONObject("volumeInfo");
+                if (docs != null) {
+                    for (int i = 0; i < docs.length(); i++) {
+                        JSONObject doc = docs.getJSONObject(i);
 
-                        String title = volumeInfo.optString("title", "Sin título");
+                        String title = doc.optString("title", "Sin título");
 
                         String author = "";
-                        JSONArray authors = volumeInfo.optJSONArray("authors");
+                        JSONArray authors = doc.optJSONArray("author_name"); // CAMBIADO
                         if (authors != null && authors.length() > 0) {
                             author = authors.getString(0);
                         }
 
                         String coverUrl = "";
-                        JSONObject imageLinks = volumeInfo.optJSONObject("imageLinks");
-                        if (imageLinks != null) {
-                            coverUrl = imageLinks.optString("thumbnail", "");
-                            coverUrl = coverUrl.replace("http://", "https://");
+                        int coverId = doc.optInt("cover_i", -1);
+                        if (coverId != -1) {
+                            coverUrl = "https://covers.openlibrary.org/b/id/" + coverId + "-M.jpg";
                         }
 
                         Book book = new Book(title, author);
@@ -143,6 +156,8 @@ public class MainActivity extends AppCompatActivity {
                     searchResults.clear();
                     searchResults.addAll(newResults);
                     adapter.notifyDataSetChanged();
+
+                    lvResults.setVisibility(newResults.isEmpty() ? View.GONE : View.VISIBLE);
 
                     if (newResults.isEmpty()) {
                         Toast.makeText(this, "No se encontraron resultados", Toast.LENGTH_SHORT).show();
