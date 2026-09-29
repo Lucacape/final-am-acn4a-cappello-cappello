@@ -11,18 +11,18 @@
 
     <com.google.android.material.appbar.MaterialToolbar
         android:id="@+id/materialToolbar"
-        android:layout_width="wrap_content"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="@color/cream_topbar"
-        android:minHeight="?attr/actionBarSize"
+        android:minHeight="100dp"
         android:theme="?attr/actionBarTheme"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        android:paddingStart="210dp"
-        android:paddingEnd="210dp"
-        android:paddingTop="50dp"
-        android:paddingBottom="50dp" />
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:paddingTop="16dp"
+        android:paddingBottom="16dp" />
 
 
     <ImageButton
