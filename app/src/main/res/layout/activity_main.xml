@@ -163,10 +163,12 @@
             android:textColor="@color/cream_text"
             android:layout_marginBottom="4dp" />
 
+
         <HorizontalScrollView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:scrollbars="none">
+
 
             <LinearLayout
                 android:id="@+id/containerDiscover"
@@ -186,7 +188,7 @@
                     android:background="@android:color/transparent"
                     android:scaleType="centerCrop"
                     android:src="@drawable/alicia_book"
-                    android:contentDescription="@string/discover" />
+                    android:contentDescription="Cover of Alice" />
 
 
                 <ImageButton
@@ -197,7 +199,7 @@
                     android:background="@android:color/transparent"
                     android:scaleType="centerCrop"
                     android:src="@drawable/hpotter_book"
-                    android:contentDescription="@string/discover" />
+                    android:contentDescription="Cover of Harry Potter" />
 
 
                 <ImageButton
@@ -208,7 +210,7 @@
                     android:background="@android:color/transparent"
                     android:scaleType="centerCrop"
                     android:src="@drawable/dqj_book"
-                    android:contentDescription="@string/discover" />
+                    android:contentDescription="Cover of Don Quijote" />
 
 
                 <ImageButton
@@ -219,7 +221,7 @@
                     android:background="@android:color/transparent"
                     android:scaleType="centerCrop"
                     android:src="@drawable/iliada_book"
-                    android:contentDescription="@string/discover" />
+                    android:contentDescription="Cover of the Iliad" />
 
 
                 <ImageButton
@@ -230,7 +232,7 @@
                     android:background="@android:color/transparent"
                     android:scaleType="centerCrop"
                     android:src="@drawable/odisea_book"
-                    android:contentDescription="@string/discover" />
+                    android:contentDescription="Cover of the Odyssey" />
 
 
                 <ImageButton
@@ -240,7 +242,7 @@
                     android:background="@android:color/transparent"
                     android:scaleType="centerCrop"
                     android:src="@drawable/george_book"
-                    android:contentDescription="@string/discover" />
+                    android:contentDescription="Cover of 1983" />
 
             </LinearLayout>
 
@@ -253,6 +255,107 @@
             android:background="@drawable/shelf"
             android:layout_marginBottom="16dp" />
 
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/releases"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:textColor="@color/cream_text"
+            android:layout_marginBottom="4dp" />
+
+
+        <HorizontalScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:scrollbars="none">
+
+
+            <LinearLayout
+                android:id="@+id/containerReleases"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="bottom"
+                android:paddingStart="8dp"
+                android:paddingEnd="8dp">
+
+
+                <ImageButton
+                    android:id="@+id/releaseBook1"
+                    android:layout_width="80dp"
+                    android:layout_height="120dp"
+                    android:layout_marginEnd="12dp"
+                    android:background="@android:color/transparent"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/mobydick_book"
+                    android:contentDescription="Cover of Moby Dick" />
+
+
+                <ImageButton
+                    android:id="@+id/releaseBook2"
+                    android:layout_width="80dp"
+                    android:layout_height="120dp"
+                    android:layout_marginEnd="12dp"
+                    android:background="@android:color/transparent"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/principito_book"
+                    android:contentDescription="Cover of The Little Prince" />
+
+
+                <ImageButton
+                    android:id="@+id/releaseBook3"
+                    android:layout_width="80dp"
+                    android:layout_height="120dp"
+                    android:layout_marginEnd="12dp"
+                    android:background="@android:color/transparent"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/sw_book"
+                    android:contentDescription="Cover of Star Wars" />
+
+
+                <ImageButton
+                    android:id="@+id/releaseBook4"
+                    android:layout_width="80dp"
+                    android:layout_height="120dp"
+                    android:layout_marginEnd="12dp"
+                    android:background="@android:color/transparent"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/frankestein_book"
+                    android:contentDescription="Cover of Frankestein" />
+
+
+                <ImageButton
+                    android:id="@+id/releaseBook5"
+                    android:layout_width="80dp"
+                    android:layout_height="120dp"
+                    android:layout_marginEnd="12dp"
+                    android:background="@android:color/transparent"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/dracula"
+                    android:contentDescription="Cover of Dracula" />
+
+
+                <ImageButton
+                    android:id="@+id/releaseBook6"
+                    android:layout_width="80dp"
+                    android:layout_height="120dp"
+                    android:background="@android:color/transparent"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/crimen_book"
+                    android:contentDescription="Cover of Crime and Punishment" />
+
+
+            </LinearLayout>
+        </HorizontalScrollView>
+
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="14dp"
+            android:background="@drawable/shelf"
+            android:layout_marginBottom="16dp" />
 
 
         </LinearLayout>

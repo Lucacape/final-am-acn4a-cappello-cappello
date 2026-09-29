@@ -12,11 +12,12 @@ import android.widget.LinearLayout;
 import android.widget.ListView;
 import android.widget.ProgressBar;
 import android.widget.RatingBar;
+import android.widget.SeekBar;
 import android.widget.TextView;
 import android.widget.Toast;
-import android.widget.SeekBar;
 
 import androidx.appcompat.app.AppCompatActivity;
+
 import com.bumptech.glide.Glide;
 
 import org.json.JSONArray;
@@ -49,7 +50,9 @@ public class MainActivity extends AppCompatActivity {
 
         Button btnAddBook = findViewById(R.id.btnAddBook);
         btnAddBook.setOnClickListener(view -> showSearchBookDialog());
+
     }
+
 
     private void showSearchBookDialog() {
         View dialogView = LayoutInflater.from(this).inflate(R.layout.dialog_search, null);
