@@ -3,6 +3,7 @@ package com.example.booknook;
 import android.app.AlertDialog;
 import android.os.Bundle;
 import android.util.Log;
+import android.view.Gravity;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.widget.Button;
@@ -38,6 +39,8 @@ public class MainActivity extends AppCompatActivity {
     private LinearLayout containerBooks;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private final List<Book> books = new ArrayList<>();
+    private TextView tvBookCount;
+    private int totalBooks = 0;
 
 
 
@@ -47,6 +50,24 @@ public class MainActivity extends AppCompatActivity {
         setContentView(R.layout.activity_main);
 
         containerBooks = findViewById(R.id.containerBooks);
+
+        LinearLayout rootLayout = findViewById(R.id.rootLayout);
+
+        tvBookCount = new TextView(this);
+        tvBookCount.setText("Total: 0 libros");
+        tvBookCount.setTextColor(0xFFFFF8E7);
+        tvBookCount.setTextSize(16);
+        tvBookCount.setGravity(Gravity.CENTER);
+
+        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.WRAP_CONTENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT
+        );
+        params.gravity = Gravity.CENTER_HORIZONTAL;
+        params.bottomMargin = 16;
+        tvBookCount.setLayoutParams(params);
+
+        rootLayout.addView(tvBookCount, 1);
 
         Button btnAddBook = findViewById(R.id.btnAddBook);
         btnAddBook.setOnClickListener(view -> showSearchBookDialog());
@@ -67,15 +88,15 @@ public class MainActivity extends AppCompatActivity {
         lvResults.setAdapter(adapter);
 
         AlertDialog dialog = new AlertDialog.Builder(this)
-                .setTitle("Buscar libro")
+                .setTitle("Find Books")
                 .setView(dialogView)
-                .setNegativeButton("Cerrar", null)
+                .setNegativeButton("Close", null)
                 .create();
 
         btnSearch.setOnClickListener(view -> {
             String query = etQuery.getText().toString().trim();
             if (query.isEmpty()) {
-                Toast.makeText(this, "Escribí algo para buscar", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, "Write something to find...", Toast.LENGTH_SHORT).show();
                 return;
             }
             progress.setVisibility(View.VISIBLE);
@@ -135,10 +156,10 @@ public class MainActivity extends AppCompatActivity {
                     for (int i = 0; i < docs.length(); i++) {
                         JSONObject doc = docs.getJSONObject(i);
 
-                        String title = doc.optString("title", "Sin título");
+                        String title = doc.optString("title", "No title");
 
                         String author = "";
-                        JSONArray authors = doc.optJSONArray("author_name"); // CAMBIADO
+                        JSONArray authors = doc.optJSONArray("author_name");
                         if (authors != null && authors.length() > 0) {
                             author = authors.getString(0);
                         }
@@ -164,7 +185,7 @@ public class MainActivity extends AppCompatActivity {
                     lvResults.setVisibility(newResults.isEmpty() ? View.GONE : View.VISIBLE);
 
                     if (newResults.isEmpty()) {
-                        Toast.makeText(this, "No se encontraron resultados", Toast.LENGTH_SHORT).show();
+                        Toast.makeText(this, R.string.no_results, Toast.LENGTH_SHORT).show();
                     }
                 });
 
@@ -189,7 +210,7 @@ public class MainActivity extends AppCompatActivity {
         TextView tvProgress = card.findViewById(R.id.tvProgress);
 
         tvTitle.setText(book.getTitle());
-        tvAuthor.setText(book.getAuthor().isEmpty() ? "Autor desconocido" : book.getAuthor());
+        tvAuthor.setText(book.getAuthor().isEmpty() ? getString(R.string.unknown_author) : book.getAuthor());
         rbRating.setRating(book.getRating());
         sbProgress.setProgress(book.getProgress());
         tvProgress.setText(book.getProgress() + "%");
@@ -226,6 +247,9 @@ public class MainActivity extends AppCompatActivity {
                     .centerCrop()
                     .into(ivCover);
         }
+
+        totalBooks++;
+        tvBookCount.setText("Total: " + totalBooks + " libros");
     }
 
     @Override

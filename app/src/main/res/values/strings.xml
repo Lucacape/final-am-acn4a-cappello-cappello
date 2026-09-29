@@ -8,4 +8,6 @@
     <string name="book_cover">Book Cover</string>
     <string name="discover">Discover</string>
     <string name="releases">Releases</string>
+    <string name="unknown_author">Unknown Author</string>
+    <string name="no_results">No results.</string>
 </resources>

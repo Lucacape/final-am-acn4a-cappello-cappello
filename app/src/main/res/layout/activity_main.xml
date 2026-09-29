@@ -9,20 +9,14 @@
     tools:context=".MainActivity">
 
 
-    <com.google.android.material.appbar.MaterialToolbar
+    <LinearLayout
         android:id="@+id/materialToolbar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="@color/cream_topbar"
         android:minHeight="100dp"
-        android:theme="?attr/actionBarTheme"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        android:paddingStart="16dp"
-        android:paddingEnd="16dp"
-        android:paddingTop="16dp"
-        android:paddingBottom="16dp" />
+        android:orientation="horizontal"
+        android:padding="16dp"/>
 
 
     <ImageButton
@@ -44,14 +38,15 @@
         android:id="@+id/textView"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:fontFamily="@font/alegreya"
         android:text="@string/book_nook"
-        android:textSize="@dimen/title_size"
-        app:layout_constraintTop_toTopOf="@id/materialToolbar"
+        android:textSize="30sp"
         app:layout_constraintBottom_toBottomOf="@id/materialToolbar"
-        app:layout_constraintStart_toStartOf="@id/materialToolbar"
         app:layout_constraintEnd_toEndOf="@id/materialToolbar"
-        app:layout_constraintVertical_bias="0.7"
-        app:layout_constraintHorizontal_bias="0.3" />
+        app:layout_constraintHorizontal_bias="0.3"
+        app:layout_constraintStart_toStartOf="@id/materialToolbar"
+        app:layout_constraintTop_toTopOf="@id/materialToolbar"
+        app:layout_constraintVertical_bias="0.7" />
 
 
     <ImageButton
@@ -86,10 +81,11 @@
 
 
 
+
 <ScrollView
     android:layout_width="0dp"
     android:layout_height="0dp"
-    android:background="@drawable/bookshelf_background"
+    android:background="#5F3C25"
     app:layout_constraintTop_toBottomOf="@id/materialToolbar"
     app:layout_constraintBottom_toTopOf="@id/bottomAppBar"
     app:layout_constraintStart_toStartOf="parent"
@@ -97,38 +93,49 @@
 
 
     <LinearLayout
+            android:id="@+id/rootLayout"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:padding="16dp">
 
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center_horizontal"
-                android:text="My Bookshelf"
-                android:textSize="@dimen/title_size"
-                android:textStyle="bold"
-                android:textColor="@color/cream_text"
-                android:layout_marginBottom="16dp" />
+        <EditText
+            android:id="@+id/etFilter"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:layout_marginBottom="20dp"
+            android:background="@android:drawable/edit_text"
+            android:fontFamily="@font/aleo"
+            android:textSize="18sp"
+            android:hint="Search in bookshelf..."
+            android:inputType="text"
+            android:padding="10dp"
+            android:textColor="@color/black"
+            android:textColorHint="@color/black"
+            app:layout_constraintTop_toBottomOf="@id/book_openButton" />
 
-            <Button
-                android:id="@+id/btnAddBook"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center_horizontal"
-                android:layout_marginBottom="24dp"
-                app:backgroundTint="@color/red_secondary"
-                android:text="@string/add_book" />
+        <Button
+            android:id="@+id/btnAddBook"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginBottom="24dp"
+            android:fontFamily="@font/aleo_semibold"
+            android:text="@string/add_book"
+            android:textColor="@color/cream_text"
+            app:backgroundTint="@color/red_secondary"
+            tools:textSize="20sp" />
 
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/currently_reading"
-                android:textSize="16sp"
-                android:textStyle="bold"
-                android:textColor="@color/cream_text"
-                android:layout_marginBottom="4dp" />
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="10dp"
+            android:fontFamily="@font/aleo_medium"
+            android:textSize="17sp"
+            android:text="@string/currently_reading"
+            android:textColor="@color/cream_text"
+             />
 
             <HorizontalScrollView
                 android:layout_width="match_parent"
@@ -158,9 +165,9 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/discover"
-            android:textSize="16sp"
-            android:textStyle="bold"
             android:textColor="@color/cream_text"
+            android:fontFamily="@font/aleo_medium"
+            android:textSize="17sp"
             android:layout_marginBottom="4dp" />
 
 
@@ -260,8 +267,8 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/releases"
-            android:textSize="16sp"
-            android:textStyle="bold"
+            android:fontFamily="@font/aleo_medium"
+            android:textSize="17sp"
             android:textColor="@color/cream_text"
             android:layout_marginBottom="4dp" />
 
