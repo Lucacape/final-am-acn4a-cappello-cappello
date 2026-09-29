@@ -23,7 +23,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/search"
-            app:backgroundTint="@color/red_accent"/>
+            app:backgroundTint="@color/red_secondary"/>
 
     </LinearLayout>
 
