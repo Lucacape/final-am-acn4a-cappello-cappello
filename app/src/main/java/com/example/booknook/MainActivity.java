@@ -10,6 +10,7 @@ import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
+import android.widget.ScrollView;
 import android.widget.ListView;
 import android.widget.ProgressBar;
 import android.widget.RatingBar;
@@ -41,6 +42,7 @@ public class MainActivity extends AppCompatActivity {
     private final List<Book> books = new ArrayList<>();
     private TextView tvBookCount;
     private int totalBooks = 0;
+    private LinearLayout containerPopular;
 
 
 
@@ -51,10 +53,13 @@ public class MainActivity extends AppCompatActivity {
 
         containerBooks = findViewById(R.id.containerBooks);
 
+        containerPopular = findViewById(R.id.containerPopular);
+        loadPopularBooks();
+
         LinearLayout rootLayout = findViewById(R.id.rootLayout);
 
         tvBookCount = new TextView(this);
-        tvBookCount.setText("Total: 0 libros");
+        tvBookCount.setText("Total: 0 Books");
         tvBookCount.setTextColor(0xFFFFF8E7);
         tvBookCount.setTextSize(16);
         tvBookCount.setGravity(Gravity.CENTER);
@@ -249,7 +254,215 @@ public class MainActivity extends AppCompatActivity {
         }
 
         totalBooks++;
-        tvBookCount.setText("Total: " + totalBooks + " libros");
+        tvBookCount.setText("Total: " + totalBooks + " books");
+    }
+
+    private void loadPopularBooks() {
+        executor.execute(() -> {
+            try {
+                URL url = new URL("https://openlibrary.org/trending/weekly.json?limit=20");
+                HttpURLConnection conn = (HttpURLConnection) url.openConnection();
+                conn.setRequestMethod("GET");
+                conn.setRequestProperty("User-Agent", "MiBiblioteca/1.0");
+                conn.setConnectTimeout(8000);
+                conn.setReadTimeout(8000);
+
+                int code = conn.getResponseCode();
+                Log.d("BOOKS", "Populares HTTP code: " + code);
+
+                if (code != 200) {
+                    runOnUiThread(() ->
+                            Toast.makeText(this, "Could not load popular items (" + code + ")", Toast.LENGTH_SHORT).show());
+                    return;
+                }
+
+                BufferedReader reader = new BufferedReader(new InputStreamReader(conn.getInputStream()));
+                StringBuilder sb = new StringBuilder();
+                String line;
+                while ((line = reader.readLine()) != null) {
+                    sb.append(line);
+                }
+                reader.close();
+                conn.disconnect();
+
+                JSONObject json = new JSONObject(sb.toString());
+                JSONArray works = json.optJSONArray("works");
+
+                List<Book> popular = new ArrayList<>();
+
+                if (works != null) {
+                    for (int i = 0; i < works.length(); i++) {
+                        JSONObject work = works.getJSONObject(i);
+
+                        int coverId = work.optInt("cover_i", -1);
+                        if (coverId == -1) {
+                            continue;
+                        }
+
+                        String title = work.optString("title", "No tittle");
+
+                        String author = "";
+                        JSONArray authors = work.optJSONArray("author_name");
+                        if (authors != null && authors.length() > 0) {
+                            author = authors.getString(0);
+                        }
+
+                        Book book = new Book(title, author);
+                        book.setWorkKey(work.optString("key", ""));
+                        book.setCoverUrl("https://covers.openlibrary.org/b/id/" + coverId + "-M.jpg");
+                        popular.add(book);
+                    }
+                }
+
+                runOnUiThread(() -> {
+                    for (Book b : popular) {
+                        addPopularCover(b);
+                    }
+                });
+
+            } catch (Exception e) {
+                e.printStackTrace();
+                runOnUiThread(() ->
+                        Toast.makeText(this, "Error loading popular items", Toast.LENGTH_SHORT).show());
+            }
+        });
+    }
+
+    private void addPopularCover(Book book) {
+        float d = getResources().getDisplayMetrics().density;
+
+        ImageView cover = new ImageView(this);
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams((int) (90 * d), (int) (130 * d));
+        lp.setMarginEnd((int) (10 * d));
+        cover.setLayoutParams(lp);
+        cover.setScaleType(ImageView.ScaleType.CENTER_CROP);
+        cover.setBackgroundResource(R.drawable.book_background);
+        cover.setContentDescription(book.getTitle());
+
+        cover.setOnClickListener(v -> showPopularBookDialog(book));
+
+        containerPopular.addView(cover);
+
+        Glide.with(this)
+                .load(book.getCoverUrl())
+                .centerCrop()
+                .into(cover);
+    }
+
+    private void showPopularBookDialog(Book book) {
+        float d = getResources().getDisplayMetrics().density;
+        int pad = (int) (20 * d);
+
+        LinearLayout layout = new LinearLayout(this);
+        layout.setOrientation(LinearLayout.VERTICAL);
+        layout.setGravity(Gravity.CENTER_HORIZONTAL);
+        layout.setPadding(pad, pad, pad, 0);
+
+
+        ImageView cover = new ImageView(this);
+        cover.setLayoutParams(new LinearLayout.LayoutParams((int) (110 * d), (int) (160 * d)));
+        cover.setScaleType(ImageView.ScaleType.CENTER_CROP);
+        cover.setBackgroundResource(R.drawable.book_background);
+        Glide.with(this)
+                .load(book.getCoverUrl())
+                .centerCrop()
+                .into(cover);
+
+        TextView tvTitle = new TextView(this);
+        tvTitle.setText(book.getTitle());
+        tvTitle.setTextSize(18);
+        tvTitle.setTypeface(null, android.graphics.Typeface.BOLD);
+        tvTitle.setGravity(Gravity.CENTER);
+        tvTitle.setPadding(0, (int) (12 * d), 0, 0);
+
+        TextView tvAuthor = new TextView(this);
+        tvAuthor.setText(book.getAuthor().isEmpty() ? "Unknown author" : book.getAuthor());
+        tvAuthor.setTextSize(14);
+        tvAuthor.setGravity(Gravity.CENTER);
+        tvAuthor.setPadding(0, (int) (4 * d), 0, 0);
+
+
+        TextView tvSynopsis = new TextView(this);
+        tvSynopsis.setText("Loading synopsis...");
+        tvSynopsis.setTextSize(13);
+
+        ScrollView scroll = new ScrollView(this);
+        LinearLayout.LayoutParams scrollParams = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, (int) (110 * d));
+        scrollParams.topMargin = (int) (12 * d);
+        scroll.setLayoutParams(scrollParams);
+        scroll.addView(tvSynopsis);
+
+        layout.addView(cover);
+        layout.addView(tvTitle);
+        layout.addView(tvAuthor);
+        layout.addView(scroll);
+
+        fetchSynopsis(book.getWorkKey(), tvSynopsis);
+
+        new AlertDialog.Builder(this)
+                .setView(layout)
+                .setPositiveButton("Add to Reading", (dialog, which) -> {
+                    Book copy = new Book(book.getTitle(), book.getAuthor());
+                    copy.setCoverUrl(book.getCoverUrl());
+                    books.add(copy);
+                    addBookCard(copy);
+                    Toast.makeText(this, "Added: " + book.getTitle(), Toast.LENGTH_SHORT).show();
+                })
+                .setNegativeButton("Close", null)
+                .show();
+    }
+
+    private void fetchSynopsis(String workKey, TextView target) {
+        if (workKey == null || workKey.isEmpty()) {
+            target.setText("No synopsis available.");
+            return;
+        }
+
+        executor.execute(() -> {
+            String result = "No synopsis available.";
+            try {
+                URL url = new URL("https://openlibrary.org" + workKey + ".json");
+                HttpURLConnection conn = (HttpURLConnection) url.openConnection();
+                conn.setRequestMethod("GET");
+                conn.setRequestProperty("User-Agent", "MiBiblioteca/1.0");
+                conn.setConnectTimeout(8000);
+                conn.setReadTimeout(8000);
+
+                if (conn.getResponseCode() == 200) {
+                    BufferedReader reader = new BufferedReader(new InputStreamReader(conn.getInputStream()));
+                    StringBuilder sb = new StringBuilder();
+                    String line;
+                    while ((line = reader.readLine()) != null) {
+                        sb.append(line);
+                    }
+                    reader.close();
+
+                    JSONObject json = new JSONObject(sb.toString());
+
+                    String desc = "";
+                    Object d = json.opt("description");
+                    if (d instanceof String) {
+                        desc = (String) d;
+                    } else if (d instanceof JSONObject) {
+                        desc = ((JSONObject) d).optString("value", "");
+                    }
+
+                    desc = desc.split("\n-{5,}")[0].trim();
+
+                    if (!desc.isEmpty()) {
+                        result = desc;
+                    }
+                }
+                conn.disconnect();
+            } catch (Exception e) {
+                e.printStackTrace();
+                result = "The synopsis could not be loaded.";
+            }
+
+            String finalResult = result;
+            runOnUiThread(() -> target.setText(finalResult));
+        });
     }
 
     @Override

@@ -6,6 +6,7 @@ public class Book {
     private float rating;
     private String coverUrl;
     private int progress;
+    private String workKey;
 
 
     public Book(String title, String author) {
@@ -14,6 +15,7 @@ public class Book {
         this.rating = 0f;
         this.coverUrl = null;
         this.progress = 0;
+        this.workKey = "";
     }
 
     public String getTitle() {
@@ -47,6 +49,10 @@ public class Book {
     public void setProgress(int progress) {
         this.progress = progress;
     }
+
+    public String getWorkKey() { return workKey; }
+
+    public void setWorkKey(String workKey) { this.workKey = workKey; }
 }
 
 

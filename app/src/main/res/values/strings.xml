@@ -6,7 +6,7 @@
     <string name="title_or_author">Title or author</string>
     <string name="search">Search</string>
     <string name="book_cover">Book Cover</string>
-    <string name="discover">Discover</string>
+    <string name="popular">Popular this month</string>
     <string name="releases">Releases</string>
     <string name="unknown_author">Unknown Author</string>
     <string name="no_results">No results.</string>

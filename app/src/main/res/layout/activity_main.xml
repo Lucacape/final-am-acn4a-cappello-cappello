@@ -151,7 +151,7 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="@string/discover"
+            android:text="@string/popular"
             android:textColor="@color/cream_text"
             android:fontFamily="@font/aleo_medium"
             android:textSize="17sp"
@@ -165,80 +165,14 @@
 
 
             <LinearLayout
-                android:id="@+id/containerDiscover"
+                android:id="@+id/containerPopular"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
                 android:gravity="bottom"
                 android:paddingStart="8dp"
-                android:paddingEnd="8dp">
+                android:paddingEnd="8dp"/>
 
-
-                <ImageButton
-                    android:id="@+id/discoverBook1"
-                    android:layout_width="80dp"
-                    android:layout_height="120dp"
-                    android:layout_marginEnd="12dp"
-                    android:background="@android:color/transparent"
-                    android:scaleType="centerCrop"
-                    android:src="@drawable/alicia_book"
-                    android:contentDescription="Cover of Alice" />
-
-
-                <ImageButton
-                    android:id="@+id/discoverBook2"
-                    android:layout_width="80dp"
-                    android:layout_height="120dp"
-                    android:layout_marginEnd="12dp"
-                    android:background="@android:color/transparent"
-                    android:scaleType="centerCrop"
-                    android:src="@drawable/hpotter_book"
-                    android:contentDescription="Cover of Harry Potter" />
-
-
-                <ImageButton
-                    android:id="@+id/discoverBook3"
-                    android:layout_width="80dp"
-                    android:layout_height="120dp"
-                    android:layout_marginEnd="12dp"
-                    android:background="@android:color/transparent"
-                    android:scaleType="centerCrop"
-                    android:src="@drawable/dqj_book"
-                    android:contentDescription="Cover of Don Quijote" />
-
-
-                <ImageButton
-                    android:id="@+id/discoverBook4"
-                    android:layout_width="80dp"
-                    android:layout_height="120dp"
-                    android:layout_marginEnd="12dp"
-                    android:background="@android:color/transparent"
-                    android:scaleType="centerCrop"
-                    android:src="@drawable/iliada_book"
-                    android:contentDescription="Cover of the Iliad" />
-
-
-                <ImageButton
-                    android:id="@+id/discoverBook5"
-                    android:layout_width="80dp"
-                    android:layout_height="120dp"
-                    android:layout_marginEnd="12dp"
-                    android:background="@android:color/transparent"
-                    android:scaleType="centerCrop"
-                    android:src="@drawable/odisea_book"
-                    android:contentDescription="Cover of the Odyssey" />
-
-
-                <ImageButton
-                    android:id="@+id/discoverBook6"
-                    android:layout_width="80dp"
-                    android:layout_height="120dp"
-                    android:background="@android:color/transparent"
-                    android:scaleType="centerCrop"
-                    android:src="@drawable/george_book"
-                    android:contentDescription="Cover of 1983" />
-
-            </LinearLayout>
 
         </HorizontalScrollView>
 
