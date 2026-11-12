@@ -10,4 +10,9 @@
     <string name="releases">Releases</string>
     <string name="unknown_author">Unknown Author</string>
     <string name="no_results">No results.</string>
+    <string name="sign_in">Sign In</string>
+    <string name="email">Email</string>
+    <string name="password">Password</string>
+    <string name="enter">Enter</string>
+    <string name="create_account_instead">Create account instead.</string>
 </resources>
