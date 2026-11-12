@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "337852807504",
+    "project_id": "parcial-2-am-acn4a-cappello",
+    "storage_bucket": "parcial-2-am-acn4a-cappello.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:337852807504:android:babd22f104b177dee21455",
+        "android_client_info": {
+          "package_name": "com.example.booknook"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDscFxdVw-0NcXvqAiV-4rOHC8S68fcRYc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
