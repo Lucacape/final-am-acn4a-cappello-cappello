@@ -3,6 +3,7 @@ package com.example.booknook;
 import android.app.AlertDialog;
 import android.os.Bundle;
 import android.util.Log;
+import java.util.Calendar;
 import android.view.Gravity;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -43,6 +44,7 @@ public class MainActivity extends AppCompatActivity {
     private TextView tvBookCount;
     private int totalBooks = 0;
     private LinearLayout containerPopular;
+    private LinearLayout containerNew;
 
 
 
@@ -54,7 +56,15 @@ public class MainActivity extends AppCompatActivity {
         containerBooks = findViewById(R.id.containerBooks);
 
         containerPopular = findViewById(R.id.containerPopular);
-        loadPopularBooks();
+        containerNew = findViewById(R.id.containerReleases);
+
+
+        loadShelf("https://openlibrary.org/trending/weekly.json?limit=30",
+                "works", containerPopular);
+
+        int year = Calendar.getInstance().get(Calendar.YEAR);
+        loadShelf("https://openlibrary.org/search.json?q=first_publish_year:" + year
+                + "&sort=new&limit=1000&fields=key,title,author_name,cover_i", "docs", containerNew);
 
         LinearLayout rootLayout = findViewById(R.id.rootLayout);
 
@@ -198,7 +208,7 @@ public class MainActivity extends AppCompatActivity {
                 e.printStackTrace();
                 runOnUiThread(() -> {
                     progress.setVisibility(View.GONE);
-                    Toast.makeText(this, "Error al buscar. Revisá tu conexión.", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(this, "Error while searching. Check your connection.\n", Toast.LENGTH_SHORT).show();
                 });
             }
         });
@@ -257,10 +267,10 @@ public class MainActivity extends AppCompatActivity {
         tvBookCount.setText("Total: " + totalBooks + " books");
     }
 
-    private void loadPopularBooks() {
+    private void loadShelf(String urlStr, String arrayKey, LinearLayout container) {
         executor.execute(() -> {
             try {
-                URL url = new URL("https://openlibrary.org/trending/weekly.json?limit=20");
+                URL url = new URL(urlStr);
                 HttpURLConnection conn = (HttpURLConnection) url.openConnection();
                 conn.setRequestMethod("GET");
                 conn.setRequestProperty("User-Agent", "MiBiblioteca/1.0");
@@ -268,11 +278,11 @@ public class MainActivity extends AppCompatActivity {
                 conn.setReadTimeout(8000);
 
                 int code = conn.getResponseCode();
-                Log.d("BOOKS", "Populares HTTP code: " + code);
+                Log.d("BOOKS", "Repisa HTTP code: " + code);
 
                 if (code != 200) {
                     runOnUiThread(() ->
-                            Toast.makeText(this, "Could not load popular items (" + code + ")", Toast.LENGTH_SHORT).show());
+                            Toast.makeText(this, "The books could not be loaded (" + code + ")", Toast.LENGTH_SHORT).show());
                     return;
                 }
 
@@ -286,49 +296,56 @@ public class MainActivity extends AppCompatActivity {
                 conn.disconnect();
 
                 JSONObject json = new JSONObject(sb.toString());
-                JSONArray works = json.optJSONArray("works");
+                JSONArray items = json.optJSONArray(arrayKey);
 
-                List<Book> popular = new ArrayList<>();
+                List<Book> shelf = new ArrayList<>();
 
-                if (works != null) {
-                    for (int i = 0; i < works.length(); i++) {
-                        JSONObject work = works.getJSONObject(i);
+                if (items != null) {
+                    for (int i = 0; i < items.length(); i++) {
+                        if (shelf.size() >= 20) {
+                            break;
+                        }
 
-                        int coverId = work.optInt("cover_i", -1);
+                        JSONObject item = items.getJSONObject(i);
+
+                        int coverId = item.optInt("cover_i", -1);
                         if (coverId == -1) {
                             continue;
                         }
 
-                        String title = work.optString("title", "No tittle");
+                        String title = item.optString("title", "No Title");
 
                         String author = "";
-                        JSONArray authors = work.optJSONArray("author_name");
+                        JSONArray authors = item.optJSONArray("author_name");
                         if (authors != null && authors.length() > 0) {
                             author = authors.getString(0);
                         }
 
                         Book book = new Book(title, author);
-                        book.setWorkKey(work.optString("key", ""));
                         book.setCoverUrl("https://covers.openlibrary.org/b/id/" + coverId + "-M.jpg");
-                        popular.add(book);
+                        book.setWorkKey(item.optString("key", ""));
+                        shelf.add(book);
                     }
                 }
 
                 runOnUiThread(() -> {
-                    for (Book b : popular) {
-                        addPopularCover(b);
+                    if (shelf.isEmpty()) {
+                        Toast.makeText(this, "There are no books to display on this shelf.\n", Toast.LENGTH_SHORT).show();
+                    }
+                    for (Book b : shelf) {
+                        addShelfCover(b, container);
                     }
                 });
 
             } catch (Exception e) {
                 e.printStackTrace();
                 runOnUiThread(() ->
-                        Toast.makeText(this, "Error loading popular items", Toast.LENGTH_SHORT).show());
+                        Toast.makeText(this, "Error loading a shelf", Toast.LENGTH_SHORT).show());
             }
         });
     }
 
-    private void addPopularCover(Book book) {
+    private void addShelfCover(Book book, LinearLayout container) {
         float d = getResources().getDisplayMetrics().density;
 
         ImageView cover = new ImageView(this);
@@ -341,7 +358,7 @@ public class MainActivity extends AppCompatActivity {
 
         cover.setOnClickListener(v -> showPopularBookDialog(book));
 
-        containerPopular.addView(cover);
+        container.addView(cover);
 
         Glide.with(this)
                 .load(book.getCoverUrl())
