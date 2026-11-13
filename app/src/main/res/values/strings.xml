@@ -17,4 +17,7 @@
     <string name="create_account_instead">Create account instead.</string>
     <string name="log_in">Log In</string>
     <string name="username">Username</string>
+    <string name="bookshelf">Bookshelf</string>
+    <string name="to_be_read">To be read</string>
+    <string name="account">Account</string>
 </resources>
