@@ -1,6 +1,7 @@
 package com.example.booknook;
 
 import android.os.Bundle;
+import android.widget.ImageButton;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -20,5 +21,14 @@ public class RegisterActivity extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+
+
+        ImageButton back = findViewById(R.id.backButton);
+        ImageHelper.load(ImageHelper.BACK_ICON_URL, back);
+        back.setOnClickListener(v -> finish());
+
+
     }
+
+
 }

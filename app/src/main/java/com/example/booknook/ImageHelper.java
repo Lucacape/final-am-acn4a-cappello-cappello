@@ -13,7 +13,7 @@ import java.net.URL;
 public class ImageHelper {
 
     public static final String LOGIN_ICON_URL = "https://img.icons8.com/?size=100&id=zclNwQmYzWed&format=png&color=000000";
-
+    public static final String BACK_ICON_URL = "https://img.icons8.com/?size=100&id=F8uX3yqpGsDC&format=png&color=000000";
     private static final Handler mainHandler = new Handler(Looper.getMainLooper());
 
     public static void load(String urlStr, ImageView target) {
