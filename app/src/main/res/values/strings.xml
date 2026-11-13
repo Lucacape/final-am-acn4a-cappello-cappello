@@ -16,4 +16,5 @@
     <string name="enter">Enter</string>
     <string name="create_account_instead">Create account instead.</string>
     <string name="log_in">Log In</string>
+    <string name="username">Username</string>
 </resources>
