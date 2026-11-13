@@ -36,6 +36,9 @@ import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
+import android.content.Intent;
+import android.widget.ImageButton;
+
 public class MainActivity extends AppCompatActivity {
 
     private LinearLayout containerBooks;
@@ -52,6 +55,13 @@ public class MainActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
+
+
+        ImageButton loginButton = findViewById(R.id.loginButton);
+        loginButton.setOnClickListener(v -> {
+            startActivity(new Intent(MainActivity.this, LoginActivity.class));
+        });
+
 
         containerBooks = findViewById(R.id.containerBooks);
 

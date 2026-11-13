@@ -53,7 +53,7 @@
 
 
     <ImageButton
-        android:id="@+id/addButton"
+        android:id="@+id/loginButton"
         android:layout_width="37dp"
         android:layout_height="37dp"
         android:background="@android:color/transparent"
