@@ -20,4 +20,5 @@
     <string name="bookshelf">Bookshelf</string>
     <string name="to_be_read">To be read</string>
     <string name="account">Account</string>
+    <string name="iniciar_sesi_n">Iniciar sesión</string>
 </resources>

@@ -37,11 +37,11 @@
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".Bookshelf"
+            android:name=".BookshelfActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".Account"
+            android:name=".AccountActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
     </application>

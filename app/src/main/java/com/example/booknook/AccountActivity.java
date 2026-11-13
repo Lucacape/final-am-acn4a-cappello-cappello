@@ -2,13 +2,12 @@ package com.example.booknook;
 
 import android.os.Bundle;
 
-import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 
-public class Account extends AppCompatActivity {
+public class AccountActivity extends Icons {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -20,5 +19,9 @@ public class Account extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+
+
+        setupBottomBar();
+        ImageHelper.load(ImageHelper.LOGIN_ICON_URL, findViewById(R.id.loginButton));
     }
 }

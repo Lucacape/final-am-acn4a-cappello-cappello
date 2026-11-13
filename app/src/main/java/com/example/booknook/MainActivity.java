@@ -39,7 +39,7 @@ import java.util.concurrent.Executors;
 import android.content.Intent;
 import android.widget.ImageButton;
 
-public class MainActivity extends AppCompatActivity {
+public class MainActivity extends Icons {
 
     private LinearLayout containerBooks;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
@@ -56,6 +56,7 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
+        setupBottomBar();
 
         ImageButton loginButton = findViewById(R.id.loginButton);
         loginButton.setOnClickListener(v -> {
@@ -96,6 +97,8 @@ public class MainActivity extends AppCompatActivity {
 
         Button btnAddBook = findViewById(R.id.btnAddBook);
         btnAddBook.setOnClickListener(view -> showSearchBookDialog());
+
+        ImageHelper.load(ImageHelper.LOGIN_ICON_URL, findViewById(R.id.loginButton));
 
     }
 

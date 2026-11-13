@@ -6,66 +6,19 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".MainActivity">
+    tools:context=".MainActivity"
+    android:background="@color/cream_topbar">
 
     <!-- Inicio Top Bar -->
 
-    <LinearLayout
+    <include
         android:id="@+id/materialToolbar"
+        layout="@layout/layout_top_bar"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:background="@color/cream_topbar"
-        android:minHeight="100dp"
-        android:orientation="horizontal"
-        android:padding="16dp"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
-
-
-    <ImageButton
-        android:id="@+id/book_openButton"
-        android:layout_width="52dp"
-        android:layout_height="52dp"
-        android:background="@android:color/transparent"
-        android:scaleType="centerInside"
-        app:srcCompat="@drawable/open_book_icon"
-        app:tint="@color/red_secondary"
-        app:layout_constraintTop_toTopOf="@id/materialToolbar"
-        app:layout_constraintBottom_toBottomOf="@id/materialToolbar"
-        app:layout_constraintStart_toStartOf="@id/materialToolbar"
-        app:layout_constraintVertical_bias="0.7"
-        android:layout_marginStart="17dp" />
-
-
-    <TextView
-        android:id="@+id/textView"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:fontFamily="@font/alegreya"
-        android:text="@string/book_nook"
-        android:textSize="30sp"
-        app:layout_constraintBottom_toBottomOf="@id/materialToolbar"
-        app:layout_constraintEnd_toEndOf="@id/materialToolbar"
-        app:layout_constraintHorizontal_bias="0.3"
-        app:layout_constraintStart_toStartOf="@id/materialToolbar"
-        app:layout_constraintTop_toTopOf="@id/materialToolbar"
-        app:layout_constraintVertical_bias="0.7" />
-
-
-    <ImageButton
-        android:id="@+id/loginButton"
-        android:layout_width="37dp"
-        android:layout_height="37dp"
-        android:background="@android:color/transparent"
-        android:scaleType="centerInside"
-        app:srcCompat="@drawable/add_icon"
-        app:tint="@color/red_secondary"
-        app:layout_constraintTop_toTopOf="@id/materialToolbar"
-        app:layout_constraintBottom_toBottomOf="@id/materialToolbar"
-        app:layout_constraintEnd_toEndOf="@id/materialToolbar"
-        app:layout_constraintVertical_bias="0.7"
-        android:layout_marginEnd="17dp" />
 
     <!-- Fin Top Bar -->
 
@@ -230,59 +183,14 @@
 
     <!-- Inicio Bottom Bar -->
 
-    <androidx.constraintlayout.widget.ConstraintLayout
+    <include
         android:id="@+id/bottomAppBar"
+        layout="@layout/layout_bottom_bar"
         android:layout_width="0dp"
         android:layout_height="72dp"
-        android:background="@color/red_secondary"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent">
-
-        <ImageButton
-            android:id="@+id/booksButton"
-            android:layout_width="48dp"
-            android:layout_height="48dp"
-            android:layout_marginStart="42dp"
-            android:background="@android:color/transparent"
-            android:scaleType="centerInside"
-            app:srcCompat="@drawable/books_icon"
-            app:tint="@color/cream_text"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintVertical_bias="0.4"/>
-
-        <ImageButton
-            android:id="@+id/homeButton"
-            android:layout_width="48dp"
-            android:layout_height="48dp"
-            android:background="@android:color/transparent"
-            android:scaleType="centerInside"
-            app:srcCompat="@drawable/home_white_icon"
-            app:tint="@color/cream_text"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintVertical_bias="0.4" />
-
-        <ImageButton
-            android:id="@+id/profileButton"
-            android:layout_width="42dp"
-            android:layout_height="42dp"
-            android:layout_marginEnd="42dp"
-            android:background="@android:color/transparent"
-            android:scaleType="centerInside"
-            app:srcCompat="@drawable/profile_icon"
-            app:tint="@color/cream_text"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintVertical_bias="0.4" />
-
-
-</androidx.constraintlayout.widget.ConstraintLayout>
+        app:layout_constraintEnd_toEndOf="parent" />
 
     <!-- Fin Bottom Bar -->
 
