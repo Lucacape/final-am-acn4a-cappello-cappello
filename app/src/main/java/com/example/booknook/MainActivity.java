@@ -39,6 +39,14 @@ import java.util.concurrent.Executors;
 import android.content.Intent;
 import android.widget.ImageButton;
 
+// FIRESTORE: imports nuevos
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
+import com.google.firebase.firestore.DocumentSnapshot;
+import com.google.firebase.firestore.FirebaseFirestore;
+import java.util.HashMap;
+import java.util.Map;
+
 public class MainActivity extends Icons {
 
     private LinearLayout containerBooks;
@@ -49,6 +57,10 @@ public class MainActivity extends Icons {
     private LinearLayout containerPopular;
     private LinearLayout containerNew;
 
+    // FIRESTORE: campos nuevos
+    private FirebaseAuth auth;
+    private FirebaseFirestore db;
+
 
 
     @Override
@@ -56,11 +68,28 @@ public class MainActivity extends Icons {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
+        // FIRESTORE
+        auth = FirebaseAuth.getInstance();
+        db = FirebaseFirestore.getInstance();
+
         setupBottomBar();
 
         ImageButton loginButton = findViewById(R.id.loginButton);
         loginButton.setOnClickListener(v -> {
-            startActivity(new Intent(MainActivity.this, LoginActivity.class));
+            // LOGOUT: si no hay sesion abre el login, si la hay pregunta si cerrarla
+            if (auth.getCurrentUser() == null) {
+                startActivity(new Intent(MainActivity.this, LoginActivity.class));
+            } else {
+                new AlertDialog.Builder(this)
+                        .setTitle("Log out")
+                        .setMessage("Do you want to Log out?")
+                        .setPositiveButton("Log out", (dialog, which) -> {
+                            auth.signOut();
+                            recreate();
+                        })
+                        .setNegativeButton("Cancel", null)
+                        .show();
+            }
         });
 
 
@@ -100,6 +129,9 @@ public class MainActivity extends Icons {
 
         ImageHelper.load(ImageHelper.LOGIN_ICON_URL, findViewById(R.id.loginButton));
 
+        // FIRESTORE: carga los libros guardados del usuario
+        loadUserBooks();
+
     }
 
 
@@ -135,6 +167,7 @@ public class MainActivity extends Icons {
             Book selected = searchResults.get(position);
             books.add(selected);
             addBookCard(selected);
+            saveBook(selected); // FIRESTORE
             dialog.dismiss();
         });
 
@@ -246,6 +279,7 @@ public class MainActivity extends Icons {
         rbRating.setOnRatingBarChangeListener((ratingBar, rating, fromUser) -> {
             if (fromUser) {
                 book.setRating(rating);
+                saveBook(book); // FIRESTORE
             }
         });
 
@@ -264,6 +298,7 @@ public class MainActivity extends Icons {
 
             @Override
             public void onStopTrackingTouch(SeekBar bar) {
+                saveBook(book); // FIRESTORE
             }
         });
 
@@ -437,6 +472,7 @@ public class MainActivity extends Icons {
                     copy.setCoverUrl(book.getCoverUrl());
                     books.add(copy);
                     addBookCard(copy);
+                    saveBook(copy); // FIRESTORE
                     Toast.makeText(this, "Added: " + book.getTitle(), Toast.LENGTH_SHORT).show();
                 })
                 .setNegativeButton("Close", null)
@@ -493,6 +529,59 @@ public class MainActivity extends Icons {
             String finalResult = result;
             runOnUiThread(() -> target.setText(finalResult));
         });
+    }
+
+    // FIRESTORE: id estable del documento a partir del titulo y el autor
+    private String bookDocId(Book book) {
+        return String.valueOf((book.getTitle() + "|" + book.getAuthor()).hashCode());
+    }
+
+    // FIRESTORE: guarda o actualiza un libro del usuario logueado
+    private void saveBook(Book book) {
+        FirebaseUser user = auth.getCurrentUser();
+        if (user == null) return;
+
+        Map<String, Object> data = new HashMap<>();
+        data.put("title", book.getTitle());
+        data.put("author", book.getAuthor());
+        data.put("coverUrl", book.getCoverUrl());
+        data.put("rating", (double) book.getRating());
+        data.put("progress", book.getProgress());
+
+        db.collection("users").document(user.getUid())
+                .collection("books").document(bookDocId(book))
+                .set(data)
+                .addOnFailureListener(e ->
+                        Toast.makeText(this, "The book couldn't be saved.", Toast.LENGTH_SHORT).show());
+    }
+
+    // FIRESTORE: carga los libros guardados del usuario logueado
+    private void loadUserBooks() {
+        FirebaseUser user = auth.getCurrentUser();
+        if (user == null) return;
+
+        db.collection("users").document(user.getUid())
+                .collection("books").get()
+                .addOnSuccessListener(snapshot -> {
+                    for (DocumentSnapshot doc : snapshot.getDocuments()) {
+                        String title = doc.getString("title");
+                        String author = doc.getString("author");
+
+                        Book book = new Book(title != null ? title : "No title",
+                                author != null ? author : "");
+                        book.setCoverUrl(doc.getString("coverUrl"));
+
+                        Double rating = doc.getDouble("rating");
+                        Long progress = doc.getLong("progress");
+                        if (rating != null) book.setRating(rating.floatValue());
+                        if (progress != null) book.setProgress(progress.intValue());
+
+                        books.add(book);
+                        addBookCard(book);
+                    }
+                })
+                .addOnFailureListener(e ->
+                        Toast.makeText(this, "Your books couldn't be loaded.", Toast.LENGTH_SHORT).show());
     }
 
     @Override

@@ -98,7 +98,7 @@ public class RegisterActivity extends AppCompatActivity {
                         if (user != null) {
                             saveProfile(user, name, email);
                         } else {
-                            goToMain();
+                            goToLogin();
                         }
                     } else {
                         btnEnter.setEnabled(true);
@@ -124,7 +124,7 @@ public class RegisterActivity extends AppCompatActivity {
                                 "Account created, but your profile couldn't be saved.",
                                 Toast.LENGTH_LONG).show();
                     }
-                    goToMain();
+                    goToLogin();
                 });
     }
 
@@ -145,9 +145,14 @@ public class RegisterActivity extends AppCompatActivity {
         }
     }
 
-    private void goToMain() {
-        Intent intent = new Intent(this, MainActivity.class);
+
+    private void goToLogin() {
+        auth.signOut();
+        Toast.makeText(this, "Account created. Please sign in.", Toast.LENGTH_SHORT).show();
+        Intent intent = new Intent(this, LoginActivity.class);
         intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
         startActivity(intent);
     }
+
+
 }
