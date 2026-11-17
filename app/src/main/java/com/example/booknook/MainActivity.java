@@ -39,7 +39,7 @@ import java.util.concurrent.Executors;
 import android.content.Intent;
 import android.widget.ImageButton;
 
-// FIRESTORE: imports nuevos
+
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.firestore.DocumentSnapshot;
@@ -68,29 +68,18 @@ public class MainActivity extends Icons {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-        // FIRESTORE
+
         auth = FirebaseAuth.getInstance();
         db = FirebaseFirestore.getInstance();
 
         setupBottomBar();
 
-        ImageButton loginButton = findViewById(R.id.loginButton);
-        loginButton.setOnClickListener(v -> {
-            // LOGOUT: si no hay sesion abre el login, si la hay pregunta si cerrarla
-            if (auth.getCurrentUser() == null) {
-                startActivity(new Intent(MainActivity.this, LoginActivity.class));
-            } else {
-                new AlertDialog.Builder(this)
-                        .setTitle("Log out")
-                        .setMessage("Do you want to Log out?")
-                        .setPositiveButton("Log out", (dialog, which) -> {
-                            auth.signOut();
-                            recreate();
-                        })
-                        .setNegativeButton("Cancel", null)
-                        .show();
-            }
+        findViewById(R.id.booksButton).setOnClickListener(v -> {
+            Intent intent = new Intent(this, BookshelfActivity.class);
+            intent.putExtra("books", new ArrayList<>(books));
+            startActivity(intent);
         });
+
 
 
         containerBooks = findViewById(R.id.containerBooks);
@@ -104,7 +93,7 @@ public class MainActivity extends Icons {
 
         int year = Calendar.getInstance().get(Calendar.YEAR);
         loadShelf("https://openlibrary.org/search.json?q=first_publish_year:" + year
-                + "&sort=new&limit=1000&fields=key,title,author_name,cover_i", "docs", containerNew);
+                + "&sort=new&limit=100&fields=key,title,author_name,cover_i", "docs", containerNew);
 
         LinearLayout rootLayout = findViewById(R.id.rootLayout);
 
@@ -127,7 +116,7 @@ public class MainActivity extends Icons {
         Button btnAddBook = findViewById(R.id.btnAddBook);
         btnAddBook.setOnClickListener(view -> showSearchBookDialog());
 
-        ImageHelper.load(ImageHelper.LOGIN_ICON_URL, findViewById(R.id.loginButton));
+
 
         // FIRESTORE: carga los libros guardados del usuario
         loadUserBooks();
