@@ -69,7 +69,7 @@ public class AccountActivity extends Icons {
 
         db.collection("users").document(user.getUid()).get()
                 .addOnSuccessListener(doc -> {
-                    String username = doc.getString("username");
+                    String username = doc.getString("name");
                     etUsername.setText(username != null ? username : "");
                 })
                 .addOnFailureListener(e ->
@@ -97,7 +97,7 @@ public class AccountActivity extends Icons {
                     if (user == null) return;
 
                     Map<String, Object> data = new HashMap<>();
-                    data.put("username", newName);
+                    data.put("name", newName);
 
 
                     db.collection("users").document(user.getUid())

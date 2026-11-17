@@ -55,6 +55,16 @@ public class Book implements Serializable {
     public String getWorkKey() { return workKey; }
 
     public void setWorkKey(String workKey) { this.workKey = workKey; }
+
+
+    public boolean matches(String query) {
+        String q = query == null ? "" : query.toLowerCase().trim();
+        if (q.isEmpty()) return true;
+
+        boolean inTitle = title != null && title.toLowerCase().contains(q);
+        boolean inAuthor = author != null && author.toLowerCase().contains(q);
+        return inTitle || inAuthor;
+    }
 }
 
 

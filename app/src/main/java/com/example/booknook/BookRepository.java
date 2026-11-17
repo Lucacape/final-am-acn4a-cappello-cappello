@@ -36,6 +36,22 @@ public class BookRepository {
     }
 
 
+    public static void deleteBook(Book book, Runnable onSuccess, Runnable onFailure) {
+        FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
+        if (user == null) {
+            onFailure.run();
+            return;
+        }
+
+        FirebaseFirestore.getInstance()
+                .collection("users").document(user.getUid())
+                .collection("books").document(docId(book))
+                .delete()
+                .addOnSuccessListener(unused -> onSuccess.run())
+                .addOnFailureListener(e -> onFailure.run());
+    }
+
+
     public static void loadUserBooks(Callback callback) {
         FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
 

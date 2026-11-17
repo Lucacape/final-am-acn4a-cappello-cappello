@@ -5,8 +5,12 @@ import android.content.res.ColorStateList;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.os.Bundle;
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.view.Gravity;
 import android.view.View;
+import android.widget.Button;
+import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ProgressBar;
@@ -26,6 +30,8 @@ public class BookshelfActivity extends Icons {
 
     private final List<Book> currentBooks = new ArrayList<>();
 
+    private String query = "";
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -33,6 +39,23 @@ public class BookshelfActivity extends Icons {
         setupBottomBar();
 
         shelvesContainer = findViewById(R.id.shelvesContainer);
+
+        EditText etFilter = findViewById(R.id.etFilter);
+        etFilter.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+            }
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
+                query = s.toString();
+                renderShelves();
+            }
+
+            @Override
+            public void afterTextChanged(Editable s) {
+            }
+        });
     }
 
     @Override
@@ -79,6 +102,8 @@ public class BookshelfActivity extends Icons {
         List<Book> finished = new ArrayList<>();
 
         for (Book book : currentBooks) {
+            if (!book.matches(query)) continue;
+
             if (book.getProgress() >= 100) {
                 finished.add(book);
             } else {
@@ -91,7 +116,10 @@ public class BookshelfActivity extends Icons {
 
         addSectionTitle("Finished");
         addShelves(finished);
+
+
     }
+
 
 
     private void addSectionTitle(String text) {
@@ -178,13 +206,11 @@ public class BookshelfActivity extends Icons {
         layout.setGravity(Gravity.CENTER_HORIZONTAL);
         layout.setPadding(pad, pad, pad, 0);
 
-
         ImageView cover = new ImageView(this);
         cover.setLayoutParams(new LinearLayout.LayoutParams((int) (120 * d), (int) (175 * d)));
         cover.setScaleType(ImageView.ScaleType.CENTER_CROP);
         cover.setBackgroundResource(R.drawable.book_background);
         ImageHelper.load(book.getCoverUrl(), cover);
-
 
         TextView tvTitle = new TextView(this);
         tvTitle.setText(book.getTitle());
@@ -197,7 +223,6 @@ public class BookshelfActivity extends Icons {
         tvAuthor.setText(book.getAuthor().isEmpty() ? "Unknown author" : book.getAuthor());
         tvAuthor.setTextSize(14);
         tvAuthor.setGravity(Gravity.CENTER);
-
 
         TextView tvProgress = new TextView(this);
         tvProgress.setText("Progress: " + book.getProgress() + "%");
@@ -225,7 +250,6 @@ public class BookshelfActivity extends Icons {
             public void onStopTrackingTouch(SeekBar bar) {
             }
         });
-
 
         RatingBar rating = new RatingBar(this);
         rating.setNumStars(5);
@@ -256,6 +280,17 @@ public class BookshelfActivity extends Icons {
             layout.addView(tvDone);
         }
 
+
+        Button btnDelete = new Button(this);
+        btnDelete.setText("Delete book");
+        btnDelete.setTextColor(Color.WHITE);
+        btnDelete.setBackgroundTintList(ColorStateList.valueOf(Color.parseColor("#B3261E")));
+        LinearLayout.LayoutParams deleteParams = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        deleteParams.topMargin = (int) (16 * d);
+        btnDelete.setLayoutParams(deleteParams);
+        layout.addView(btnDelete);
+
         AlertDialog.Builder builder = new AlertDialog.Builder(this)
                 .setView(layout)
                 .setPositiveButton("Save", (dialog, which) ->
@@ -267,7 +302,30 @@ public class BookshelfActivity extends Icons {
                     saveChanges(book, 100, rating.getRating()));
         }
 
-        builder.show();
+        AlertDialog dialog = builder.create();
+
+
+        btnDelete.setOnClickListener(v -> confirmDelete(book, dialog));
+
+        dialog.show();
+    }
+
+
+    private void confirmDelete(Book book, AlertDialog bookDialog) {
+        new AlertDialog.Builder(this)
+                .setTitle("Delete book")
+                .setMessage("Remove \"" + book.getTitle() + "\" from your account? This can't be undone.")
+                .setPositiveButton("Delete", (dialog, which) ->
+                        BookRepository.deleteBook(book,
+                                () -> {
+                                    currentBooks.remove(book);
+                                    renderShelves();
+                                    bookDialog.dismiss();
+                                    Toast.makeText(this, "Book deleted.", Toast.LENGTH_SHORT).show();
+                                },
+                                () -> Toast.makeText(this, "The book couldn't be deleted.", Toast.LENGTH_SHORT).show()))
+                .setNegativeButton("Cancel", null)
+                .show();
     }
 
     private void saveChanges(Book book, int progress, float rating) {

@@ -2,6 +2,8 @@ package com.example.booknook;
 
 import android.app.AlertDialog;
 import android.os.Bundle;
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.util.Log;
 import java.util.Calendar;
 import android.view.Gravity;
@@ -58,6 +60,7 @@ public class MainActivity extends Icons {
     private LinearLayout containerNew;
     private FirebaseAuth auth;
     private FirebaseFirestore db;
+    private String currentQuery = "";
 
 
 
@@ -78,6 +81,21 @@ public class MainActivity extends Icons {
             startActivity(intent);
         });
 
+        EditText etFilter = findViewById(R.id.etFilter);
+        etFilter.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+            }
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
+                filterBooks(s.toString());
+            }
+
+            @Override
+            public void afterTextChanged(Editable s) {
+            }
+        });
 
 
         containerBooks = findViewById(R.id.containerBooks);
@@ -114,6 +132,11 @@ public class MainActivity extends Icons {
         Button btnAddBook = findViewById(R.id.btnAddBook);
         btnAddBook.setOnClickListener(view -> showSearchBookDialog());
 
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
         loadUserBooks();
     }
 
@@ -168,8 +191,8 @@ public class MainActivity extends Icons {
                 HttpURLConnection conn = (HttpURLConnection) url.openConnection();
                 conn.setRequestMethod("GET");
                 conn.setRequestProperty("User-Agent", "MiBiblioteca/1.0");
-                conn.setConnectTimeout(8000);
-                conn.setReadTimeout(8000);
+                conn.setConnectTimeout(10000);
+                conn.setReadTimeout(20000);
 
                 int code = conn.getResponseCode();
                 Log.d("BOOKS", "HTTP code: " + code);
@@ -234,10 +257,10 @@ public class MainActivity extends Icons {
                 });
 
             } catch (Exception e) {
-                e.printStackTrace();
+                Log.e("BOOKS", "Search failed", e);
                 runOnUiThread(() -> {
                     progress.setVisibility(View.GONE);
-                    Toast.makeText(this, "Error while searching. Check your connection.\n", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(this, "Error while searching: " + e.getClass().getSimpleName(), Toast.LENGTH_LONG).show();
                 });
             }
         });
@@ -284,6 +307,9 @@ public class MainActivity extends Icons {
                 saveBook(book);
             }
         });
+
+        card.setTag(book);
+        card.setVisibility(book.matches(currentQuery) ? View.VISIBLE : View.GONE);
 
         containerBooks.addView(card);
 
@@ -541,11 +567,18 @@ public class MainActivity extends Icons {
 
     private void loadUserBooks() {
         FirebaseUser user = auth.getCurrentUser();
-        if (user == null) return;
+
+
+        if (user == null) {
+            clearBooks();
+            return;
+        }
 
         db.collection("users").document(user.getUid())
                 .collection("books").get()
                 .addOnSuccessListener(snapshot -> {
+                    clearBooks();
+
                     for (DocumentSnapshot doc : snapshot.getDocuments()) {
                         String title = doc.getString("title");
                         String author = doc.getString("author");
@@ -560,6 +593,7 @@ public class MainActivity extends Icons {
                         if (progress != null) book.setProgress(progress.intValue());
 
                         books.add(book);
+
                         if (book.getProgress() < 100) {
                             addBookCard(book);
                         }
@@ -567,6 +601,27 @@ public class MainActivity extends Icons {
                 })
                 .addOnFailureListener(e ->
                         Toast.makeText(this, "Your books couldn't be loaded.", Toast.LENGTH_SHORT).show());
+    }
+
+
+    private void clearBooks() {
+        containerBooks.removeAllViews();
+        books.clear();
+        totalBooks = 0;
+        tvBookCount.setText("Total: 0 books");
+    }
+
+    private void filterBooks(String query) {
+        currentQuery = query;
+
+        for (int i = 0; i < containerBooks.getChildCount(); i++) {
+            View card = containerBooks.getChildAt(i);
+            Book book = (Book) card.getTag();
+
+            if (book != null) {
+                card.setVisibility(book.matches(query) ? View.VISIBLE : View.GONE);
+            }
+        }
     }
 
     @Override
