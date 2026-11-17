@@ -20,7 +20,7 @@ public class BookRepository {
         return String.valueOf((book.getTitle() + "|" + book.getAuthor()).hashCode());
     }
 
-    public static void markFinished(Book book, Runnable onSuccess, Runnable onFailure) {
+    public static void updateBook(Book book, int progress, float rating, Runnable onSuccess, Runnable onFailure) {
         FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
         if (user == null) {
             onFailure.run();
@@ -30,7 +30,7 @@ public class BookRepository {
         FirebaseFirestore.getInstance()
                 .collection("users").document(user.getUid())
                 .collection("books").document(docId(book))
-                .update("progress", 100)
+                .update("progress", progress, "rating", (double) rating) // solo cambia estos dos campos
                 .addOnSuccessListener(unused -> onSuccess.run())
                 .addOnFailureListener(e -> onFailure.run());
     }

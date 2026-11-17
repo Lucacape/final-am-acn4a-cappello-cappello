@@ -566,7 +566,9 @@ public class MainActivity extends Icons {
                         if (progress != null) book.setProgress(progress.intValue());
 
                         books.add(book);
-                        addBookCard(book);
+                        if (book.getProgress() < 100) {
+                            addBookCard(book);
+                        }
                     }
                 })
                 .addOnFailureListener(e ->

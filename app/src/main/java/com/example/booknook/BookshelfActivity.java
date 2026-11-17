@@ -11,6 +11,7 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ProgressBar;
 import android.widget.RatingBar;
+import android.widget.SeekBar;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -22,6 +23,8 @@ public class BookshelfActivity extends Icons {
     private static final int BOOKS_PER_SHELF = 3;
 
     private LinearLayout shelvesContainer;
+
+    private final List<Book> currentBooks = new ArrayList<>();
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -58,17 +61,63 @@ public class BookshelfActivity extends Icons {
     }
 
     private void showBooks(List<Book> books) {
-        shelvesContainer.removeAllViews();
+        currentBooks.clear();
+        currentBooks.addAll(books);
 
         if (books.isEmpty()) {
-            addShelf(new ArrayList<>());
             Toast.makeText(this, "You haven't added any books yet.", Toast.LENGTH_SHORT).show();
+        }
+
+        renderShelves();
+    }
+
+
+    private void renderShelves() {
+        shelvesContainer.removeAllViews();
+
+        List<Book> reading = new ArrayList<>();
+        List<Book> finished = new ArrayList<>();
+
+        for (Book book : currentBooks) {
+            if (book.getProgress() >= 100) {
+                finished.add(book);
+            } else {
+                reading.add(book);
+            }
+        }
+
+        addSectionTitle("Reading");
+        addShelves(reading);
+
+        addSectionTitle("Finished");
+        addShelves(finished);
+    }
+
+
+    private void addSectionTitle(String text) {
+        float d = getResources().getDisplayMetrics().density;
+
+        TextView title = new TextView(this);
+        title.setText(text);
+        title.setTextSize(20);
+        title.setTypeface(null, Typeface.BOLD);
+        title.setTextColor(getColor(R.color.cream_text));
+        title.setGravity(Gravity.CENTER);
+        title.setPadding(0, (int) (8 * d), 0, (int) (12 * d));
+
+        shelvesContainer.addView(title);
+    }
+
+
+    private void addShelves(List<Book> list) {
+        if (list.isEmpty()) {
+            addShelf(new ArrayList<>());
             return;
         }
 
-        for (int i = 0; i < books.size(); i += BOOKS_PER_SHELF) {
-            int end = Math.min(i + BOOKS_PER_SHELF, books.size());
-            addShelf(books.subList(i, end));
+        for (int i = 0; i < list.size(); i += BOOKS_PER_SHELF) {
+            int end = Math.min(i + BOOKS_PER_SHELF, list.size());
+            addShelf(list.subList(i, end));
         }
     }
 
@@ -122,17 +171,20 @@ public class BookshelfActivity extends Icons {
     private void showBookDialog(Book book) {
         float d = getResources().getDisplayMetrics().density;
         int pad = (int) (20 * d);
+        ColorStateList green = ColorStateList.valueOf(Color.parseColor("#4CAF50"));
 
         LinearLayout layout = new LinearLayout(this);
         layout.setOrientation(LinearLayout.VERTICAL);
         layout.setGravity(Gravity.CENTER_HORIZONTAL);
         layout.setPadding(pad, pad, pad, 0);
 
+
         ImageView cover = new ImageView(this);
         cover.setLayoutParams(new LinearLayout.LayoutParams((int) (120 * d), (int) (175 * d)));
         cover.setScaleType(ImageView.ScaleType.CENTER_CROP);
         cover.setBackgroundResource(R.drawable.book_background);
         ImageHelper.load(book.getCoverUrl(), cover);
+
 
         TextView tvTitle = new TextView(this);
         tvTitle.setText(book.getTitle());
@@ -146,22 +198,39 @@ public class BookshelfActivity extends Icons {
         tvAuthor.setTextSize(14);
         tvAuthor.setGravity(Gravity.CENTER);
 
+        // progreso: texto + barra que se arrastra
         TextView tvProgress = new TextView(this);
         tvProgress.setText("Progress: " + book.getProgress() + "%");
         tvProgress.setTextSize(14);
         tvProgress.setPadding(0, (int) (16 * d), 0, (int) (4 * d));
 
-        ProgressBar bar = new ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
-        bar.setMax(100);
-        bar.setProgress(book.getProgress());
-        bar.setProgressTintList(ColorStateList.valueOf(Color.parseColor("#4CAF50")));
-        bar.setLayoutParams(new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT, (int) (10 * d)));
+        SeekBar seek = new SeekBar(this);
+        seek.setMax(100);
+        seek.setProgress(book.getProgress());
+        seek.setProgressTintList(green);
+        seek.setThumbTintList(green);
+        seek.setLayoutParams(new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
+        seek.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
+            @Override
+            public void onProgressChanged(SeekBar bar, int value, boolean fromUser) {
+                tvProgress.setText("Progress: " + value + "%"); // el número cambia mientras arrastrás
+            }
 
-        RatingBar rating = new RatingBar(this, null, android.R.attr.ratingBarStyleSmall);
-        rating.setIsIndicator(true);
+            @Override
+            public void onStartTrackingTouch(SeekBar bar) {
+            }
+
+            @Override
+            public void onStopTrackingTouch(SeekBar bar) {
+            }
+        });
+
+
+        RatingBar rating = new RatingBar(this);
         rating.setNumStars(5);
         rating.setStepSize(0.5f);
+        rating.setIsIndicator(false);
         rating.setRating(book.getRating());
         rating.setProgressTintList(ColorStateList.valueOf(Color.parseColor("#FFC107")));
         LinearLayout.LayoutParams ratingParams = new LinearLayout.LayoutParams(
@@ -173,12 +242,8 @@ public class BookshelfActivity extends Icons {
         layout.addView(tvTitle);
         layout.addView(tvAuthor);
         layout.addView(tvProgress);
-        layout.addView(bar);
+        layout.addView(seek);
         layout.addView(rating);
-
-        AlertDialog.Builder builder = new AlertDialog.Builder(this)
-                .setView(layout)
-                .setNegativeButton("Close", null);
 
         if (book.getProgress() >= 100) {
             TextView tvDone = new TextView(this);
@@ -187,18 +252,32 @@ public class BookshelfActivity extends Icons {
             tvDone.setTypeface(null, Typeface.BOLD);
             tvDone.setTextColor(Color.parseColor("#2E7D32"));
             tvDone.setGravity(Gravity.CENTER);
-            tvDone.setPadding(0, (int) (16 * d), 0, 0);
+            tvDone.setPadding(0, (int) (12 * d), 0, 0);
             layout.addView(tvDone);
-        } else {
-            builder.setPositiveButton("Mark as finished", (dialog, which) ->
-                    BookRepository.markFinished(book,
-                            () -> {
-                                book.setProgress(100);
-                                Toast.makeText(this, "Marked as finished: " + book.getTitle(), Toast.LENGTH_SHORT).show();
-                            },
-                            () -> Toast.makeText(this, "The book couldn't be updated.", Toast.LENGTH_SHORT).show()));
+        }
+
+        AlertDialog.Builder builder = new AlertDialog.Builder(this)
+                .setView(layout)
+                .setPositiveButton("Save", (dialog, which) ->
+                        saveChanges(book, seek.getProgress(), rating.getRating()))
+                .setNegativeButton("Close", null);
+
+        if (book.getProgress() < 100) {
+            builder.setNeutralButton("Mark as finished", (dialog, which) ->
+                    saveChanges(book, 100, rating.getRating()));
         }
 
         builder.show();
+    }
+
+    private void saveChanges(Book book, int progress, float rating) {
+        BookRepository.updateBook(book, progress, rating,
+                () -> {
+                    book.setProgress(progress);
+                    book.setRating(rating);
+                    renderShelves();
+                    Toast.makeText(this, "Saved: " + book.getTitle(), Toast.LENGTH_SHORT).show();
+                },
+                () -> Toast.makeText(this, "The book couldn't be updated.", Toast.LENGTH_SHORT).show());
     }
 }
