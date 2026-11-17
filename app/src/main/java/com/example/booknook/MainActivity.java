@@ -56,8 +56,6 @@ public class MainActivity extends Icons {
     private int totalBooks = 0;
     private LinearLayout containerPopular;
     private LinearLayout containerNew;
-
-    // FIRESTORE: campos nuevos
     private FirebaseAuth auth;
     private FirebaseFirestore db;
 
@@ -116,11 +114,7 @@ public class MainActivity extends Icons {
         Button btnAddBook = findViewById(R.id.btnAddBook);
         btnAddBook.setOnClickListener(view -> showSearchBookDialog());
 
-
-
-        // FIRESTORE: carga los libros guardados del usuario
         loadUserBooks();
-
     }
 
 
@@ -156,7 +150,7 @@ public class MainActivity extends Icons {
             Book selected = searchResults.get(position);
             books.add(selected);
             addBookCard(selected);
-            saveBook(selected); // FIRESTORE
+            saveBook(selected);
             dialog.dismiss();
         });
 
@@ -268,7 +262,7 @@ public class MainActivity extends Icons {
         rbRating.setOnRatingBarChangeListener((ratingBar, rating, fromUser) -> {
             if (fromUser) {
                 book.setRating(rating);
-                saveBook(book); // FIRESTORE
+                saveBook(book);
             }
         });
 
@@ -287,7 +281,7 @@ public class MainActivity extends Icons {
 
             @Override
             public void onStopTrackingTouch(SeekBar bar) {
-                saveBook(book); // FIRESTORE
+                saveBook(book);
             }
         });
 
@@ -461,7 +455,7 @@ public class MainActivity extends Icons {
                     copy.setCoverUrl(book.getCoverUrl());
                     books.add(copy);
                     addBookCard(copy);
-                    saveBook(copy); // FIRESTORE
+                    saveBook(copy);
                     Toast.makeText(this, "Added: " + book.getTitle(), Toast.LENGTH_SHORT).show();
                 })
                 .setNegativeButton("Close", null)
@@ -520,12 +514,12 @@ public class MainActivity extends Icons {
         });
     }
 
-    // FIRESTORE: id estable del documento a partir del titulo y el autor
+
     private String bookDocId(Book book) {
         return String.valueOf((book.getTitle() + "|" + book.getAuthor()).hashCode());
     }
 
-    // FIRESTORE: guarda o actualiza un libro del usuario logueado
+
     private void saveBook(Book book) {
         FirebaseUser user = auth.getCurrentUser();
         if (user == null) return;
@@ -544,7 +538,7 @@ public class MainActivity extends Icons {
                         Toast.makeText(this, "The book couldn't be saved.", Toast.LENGTH_SHORT).show());
     }
 
-    // FIRESTORE: carga los libros guardados del usuario logueado
+
     private void loadUserBooks() {
         FirebaseUser user = auth.getCurrentUser();
         if (user == null) return;

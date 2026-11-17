@@ -30,7 +30,7 @@ public class BookRepository {
         FirebaseFirestore.getInstance()
                 .collection("users").document(user.getUid())
                 .collection("books").document(docId(book))
-                .update("progress", progress, "rating", (double) rating) // solo cambia estos dos campos
+                .update("progress", progress, "rating", (double) rating)
                 .addOnSuccessListener(unused -> onSuccess.run())
                 .addOnFailureListener(e -> onFailure.run());
     }

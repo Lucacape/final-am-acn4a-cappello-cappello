@@ -39,7 +39,7 @@ public class BookshelfActivity extends Icons {
     protected void onResume() {
         super.onResume();
 
-        @SuppressWarnings("unchecked")
+
         ArrayList<Book> received = (ArrayList<Book>) getIntent().getSerializableExtra("books");
 
         if (received != null) {
@@ -145,7 +145,7 @@ public class BookshelfActivity extends Icons {
                 cover.setContentDescription(book.getTitle());
                 ImageHelper.load(book.getCoverUrl(), cover);
 
-                cover.setOnClickListener(v -> showBookDialog(book)); // NUEVO: al tocar la portada
+                cover.setOnClickListener(v -> showBookDialog(book));
 
                 row.addView(cover);
             } else {
@@ -198,7 +198,7 @@ public class BookshelfActivity extends Icons {
         tvAuthor.setTextSize(14);
         tvAuthor.setGravity(Gravity.CENTER);
 
-        // progreso: texto + barra que se arrastra
+
         TextView tvProgress = new TextView(this);
         tvProgress.setText("Progress: " + book.getProgress() + "%");
         tvProgress.setTextSize(14);
@@ -214,7 +214,7 @@ public class BookshelfActivity extends Icons {
         seek.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
             @Override
             public void onProgressChanged(SeekBar bar, int value, boolean fromUser) {
-                tvProgress.setText("Progress: " + value + "%"); // el número cambia mientras arrastrás
+                tvProgress.setText("Progress: " + value + "%");
             }
 
             @Override

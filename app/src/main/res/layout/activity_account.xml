@@ -57,6 +57,7 @@
                 android:textSize="28sp"
                 android:fontFamily="@font/aleo" />
 
+
             <TextView
                 android:id="@+id/usernameLabel"
                 android:layout_width="wrap_content"
@@ -68,16 +69,44 @@
                 android:fontFamily="@font/aleo_medium"
                 android:textSize="18sp" />
 
-            <EditText
-                android:id="@+id/etUsername"
+            <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="36dp"
+                android:layout_height="wrap_content"
                 android:layout_marginStart="30dp"
                 android:layout_marginTop="4dp"
                 android:layout_marginEnd="20dp"
-                android:background="@drawable/rounded_edittext"
-                android:inputType="textPersonName"
-                android:paddingStart="12dp" />
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <EditText
+                    android:id="@+id/etUsername"
+                    android:layout_width="0dp"
+                    android:layout_height="36dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/rounded_edittext"
+                    android:inputType="textPersonName"
+                    android:paddingStart="12dp"
+                    android:textColor="@color/black"
+                    android:focusable="false"
+                    android:cursorVisible="false" />
+
+                <Button
+                    android:id="@+id/btnEditUsername"
+                    android:layout_width="wrap_content"
+                    android:layout_height="36dp"
+                    android:layout_marginStart="8dp"
+                    android:minWidth="0dp"
+                    android:minHeight="0dp"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:paddingStart="14dp"
+                    android:paddingEnd="14dp"
+                    android:text="Edit"
+                    android:textColor="@color/cream_text"
+                    android:backgroundTint="@color/red_secondary" />
+
+            </LinearLayout>
+
 
             <TextView
                 android:id="@+id/emailLabel"
@@ -90,16 +119,44 @@
                 android:fontFamily="@font/aleo_medium"
                 android:textSize="18sp" />
 
-            <EditText
-                android:id="@+id/etEmail"
+            <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="36dp"
+                android:layout_height="wrap_content"
                 android:layout_marginStart="30dp"
                 android:layout_marginTop="4dp"
                 android:layout_marginEnd="20dp"
-                android:background="@drawable/rounded_edittext"
-                android:inputType="textEmailAddress"
-                android:paddingStart="12dp"/>
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <EditText
+                    android:id="@+id/etEmail"
+                    android:layout_width="0dp"
+                    android:layout_height="36dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/rounded_edittext"
+                    android:inputType="textEmailAddress"
+                    android:paddingStart="12dp"
+                    android:textColor="@color/black"
+                    android:focusable="false"
+                    android:cursorVisible="false" />
+
+                <Button
+                    android:id="@+id/btnEditEmail"
+                    android:layout_width="wrap_content"
+                    android:layout_height="36dp"
+                    android:layout_marginStart="8dp"
+                    android:minWidth="0dp"
+                    android:minHeight="0dp"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:paddingStart="14dp"
+                    android:paddingEnd="14dp"
+                    android:text="Edit"
+                    android:textColor="@color/cream_text"
+                    android:backgroundTint="@color/red_secondary" />
+
+            </LinearLayout>
+
 
             <TextView
                 android:id="@+id/passwordLabel"
@@ -112,17 +169,56 @@
                 android:fontFamily="@font/aleo_medium"
                 android:textSize="18sp" />
 
-            <EditText
-                android:id="@+id/etPassword"
+            <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="36dp"
+                android:layout_height="wrap_content"
                 android:layout_marginStart="30dp"
                 android:layout_marginTop="4dp"
                 android:layout_marginEnd="20dp"
-                android:background="@drawable/rounded_edittext"
-                android:inputType="textPassword"
-                android:paddingStart="12dp"/>
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
 
+                <EditText
+                    android:id="@+id/etPassword"
+                    android:layout_width="0dp"
+                    android:layout_height="36dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/rounded_edittext"
+                    android:inputType="textPassword"
+                    android:paddingStart="12dp"
+                    android:textColor="@color/black"
+                    android:focusable="false"
+                    android:cursorVisible="false" />
+
+                <Button
+                    android:id="@+id/btnEditPassword"
+                    android:layout_width="wrap_content"
+                    android:layout_height="36dp"
+                    android:layout_marginStart="8dp"
+                    android:minWidth="0dp"
+                    android:minHeight="0dp"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:paddingStart="14dp"
+                    android:paddingEnd="14dp"
+                    android:text="Edit"
+                    android:textColor="@color/cream_text"
+                    android:backgroundTint="@color/red_secondary" />
+
+            </LinearLayout>
+
+
+            <Button
+                android:id="@+id/btnDeleteAccount"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="30dp"
+                android:layout_marginTop="48dp"
+                android:layout_marginEnd="20dp"
+                android:layout_marginBottom="24dp"
+                android:text="Delete account"
+                android:textColor="@color/cream_text"
+                android:backgroundTint="#B3261E" />
 
         </LinearLayout>
     </ScrollView>
@@ -139,6 +235,5 @@
         app:layout_constraintEnd_toEndOf="parent" />
 
     <!-- Fin Bottom Bar -->
-
 
 </androidx.constraintlayout.widget.ConstraintLayout>
